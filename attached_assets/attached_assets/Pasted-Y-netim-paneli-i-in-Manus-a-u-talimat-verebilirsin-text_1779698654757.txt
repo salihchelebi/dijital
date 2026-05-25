@@ -1,0 +1,390 @@
+Yönetim paneli için Manus’a şu talimatı verebilirsin:
+
+```text
+GÖREV:
+Projeye yönetim paneli mantığını ekle. Bu aşamada amaç gerçek backend/admin auth kurmak değil; frontend tarafında yönetim paneli arayüzünü, route yapısını ve erişim mantığını doğru hazırlamaktır.
+
+YÖNETİM PANELİNE GİRİŞ MANTIĞI:
+
+1. Yönetim paneli route’u şu olsun:
+   /admin
+
+2. Yönetim paneline normal kullanıcılar doğrudan girememeli.
+   Eğer kullanıcı admin değilse:
+   - /admin/login sayfasına yönlendirilsin
+   - veya “Bu alana erişim yetkiniz yok” ekranı gösterilsin.
+
+3. MVP/demo aşamasında geçici admin kontrolü yapılabilir:
+   - localStorage içinde role = "admin" ise girişe izin ver.
+   - role yoksa veya user ise erişim engellensin.
+   - Gerçek projede bu kontrol backend JWT/session üzerinden yapılacak.
+
+4. Admin login sayfası:
+   Route:
+   /admin/login
+
+   Alanlar:
+   - E-posta
+   - Şifre
+   - Giriş yap butonu
+   - “Bu alan sadece yetkili personel içindir” güvenlik notu
+
+5. Başarılı demo girişte:
+   localStorage.setItem("role", "admin")
+   sonra /admin sayfasına yönlendir.
+
+6. Çıkış yap butonu:
+   localStorage.removeItem("role")
+   sonra /admin/login sayfasına yönlendir.
+
+YÖNETİM PANELİ TASARIMI:
+
+Yönetim paneli, daha önce oluşturulan 18 ekran referansındaki Admin Panel / Moderasyon tasarımına uygun olmalı.
+
+Tema:
+- Default açık tema ile uyumlu olmalı.
+- Koyu tema da ThemeToggle sistemiyle çalışmalı.
+- Site ana tasarım diliyle uyumlu olmalı.
+- Admin panel daha kurumsal, daha tablo/panel odaklı görünmeli.
+- Gereksiz neon, gereksiz büyük görsel, kalabalık efekt kullanılmamalı.
+
+Layout:
+- Sol sidebar
+- Üst admin header
+- Ana dashboard alanı
+- Kartlar
+- Tablolar
+- Risk uyarıları
+- Hızlı işlem butonları
+
+Admin sidebar menüleri:
+
+1. Dashboard
+2. Kullanıcı Yönetimi
+3. Satıcı Yönetimi
+4. Ürün Yönetimi
+5. İlan Denetimi
+6. Sipariş Yönetimi
+7. Ödeme Yönetimi
+8. Para Çekme Talepleri
+9. Uyuşmazlıklar
+10. Destek Talepleri
+11. Yorum Denetimi
+12. Yasaklı Kelime Yönetimi
+13. Risk Raporları
+14. Kampanya / Kupon Yönetimi
+15. SEO Sayfa Yönetimi
+16. AI Asistan Ayarları
+17. API İstemcileri
+18. Sistem Logları
+19. Ayarlar
+20. Çıkış Yap
+
+YÖNETİM PANELİNDE OLACAK ANA BÖLÜMLER:
+
+1. ADMIN DASHBOARD
+
+Gösterilecek kartlar:
+- Toplam kullanıcı
+- Aktif satıcı
+- Toplam ürün
+- Bugünkü sipariş
+- Toplam ciro
+- Bekleyen uyuşmazlık
+- İnceleme bekleyen ilan
+- Riskli işlem sayısı
+
+Dashboard’da ayrıca:
+- Son siparişler tablosu
+- Şüpheli işlem uyarıları
+- İnceleme kuyruğu
+- Risk dağılımı grafiği
+- Sistem durumu kutusu
+
+2. KULLANICI YÖNETİMİ
+
+Tablo kolonları:
+- Kullanıcı ID
+- Ad / e-posta
+- Rol
+- Kayıt tarihi
+- Sipariş sayısı
+- Cüzdan bakiyesi
+- Risk durumu
+- Hesap durumu
+- İşlemler
+
+İşlemler:
+- Detay gör
+- Kullanıcıyı askıya al
+- Kullanıcıyı aktif et
+- Rol değiştir
+- Risk notu ekle
+
+3. SATICI YÖNETİMİ
+
+Tablo kolonları:
+- Mağaza adı
+- Satıcı adı
+- Doğrulama durumu
+- Satış sayısı
+- Ortalama puan
+- İade oranı
+- Şikayet sayısı
+- Çekilebilir bakiye
+- Durum
+- İşlemler
+
+İşlemler:
+- Mağazayı incele
+- Doğrulama onayla/reddet
+- Satıcıyı uyar
+- Mağazayı askıya al
+- Para çekme yetkisini durdur
+
+4. ÜRÜN / İLAN DENETİMİ
+
+Tablo kolonları:
+- Ürün/ilan başlığı
+- Kategori
+- Satıcı
+- Fiyat
+- Stok
+- Teslimat tipi
+- Risk skoru
+- Durum
+- Oluşturulma tarihi
+- İşlemler
+
+Durumlar:
+- Yayında
+- İncelemede
+- Reddedildi
+- Askıya alındı
+
+İşlemler:
+- Onayla
+- Reddet
+- Düzenle
+- Askıya al
+- Satıcıdan kanıt iste
+- Riskli kelime kontrolü yap
+
+5. SİPARİŞ YÖNETİMİ
+
+Tablo kolonları:
+- Sipariş no
+- Alıcı
+- Satıcı
+- Ürün
+- Tutar
+- Ödeme durumu
+- Teslimat durumu
+- Uyuşmazlık durumu
+- Tarih
+- İşlemler
+
+İşlemler:
+- Sipariş detayını aç
+- Teslimat loglarını gör
+- Ödeme durumunu gör
+- Alıcı/satıcı mesajlarını gör
+- Destek müdahalesi başlat
+
+6. ÖDEME / CÜZDAN YÖNETİMİ
+
+Gösterilecekler:
+- Toplam ödeme
+- Bekleyen ödeme
+- Escrow/havuzdaki bakiye
+- İade edilen tutar
+- Cüzdan hareketleri
+- Şüpheli ödeme listesi
+
+İşlemler:
+- Ödeme detayını gör
+- İade başlat
+- Şüpheli işlem olarak işaretle
+- Ödeme loglarını incele
+
+7. PARA ÇEKME TALEPLERİ
+
+Tablo kolonları:
+- Talep ID
+- Satıcı
+- Tutar
+- IBAN / hesap bilgisi maskeli
+- Talep tarihi
+- Durum
+- Risk notu
+- İşlemler
+
+İşlemler:
+- Onayla
+- Reddet
+- Ek doğrulama iste
+- Satıcı hesabını incele
+
+8. UYUŞMAZLIK MERKEZİ
+
+Uyuşmazlık sebepleri:
+- Ürün gelmedi
+- Kod çalışmadı
+- Yanlış ürün geldi
+- Satıcı cevap vermiyor
+- Bölge uyumsuz
+- Diğer
+
+Admin ekranında gösterilecekler:
+- Sipariş bilgisi
+- Alıcı mesajları
+- Satıcı mesajları
+- Kod görüntülenme logu
+- Teslimat kanıtı
+- Ödeme durumu
+- IP/cihaz bilgisi
+- Çözüm geçmişi
+
+Admin çözüm seçenekleri:
+- İade et
+- Yeniden teslimat iste
+- Satıcıdan savunma iste
+- Alıcıdan kanıt iste
+- Siparişi tamamla
+- Satıcıyı uyar
+- Mağazayı askıya al
+
+9. DESTEK TALEPLERİ
+
+Tablo kolonları:
+- Talep ID
+- Kullanıcı
+- Konu
+- Öncelik
+- Durum
+- Son mesaj
+- Oluşturulma tarihi
+- İşlemler
+
+Durumlar:
+- Açık
+- Yanıtlandı
+- Beklemede
+- Çözüldü
+- Kapalı
+
+10. YASAKLI KELİME YÖNETİMİ
+
+Bu bölümde admin yasaklı kelimeleri yönetebilmeli.
+
+Örnek kelimeler:
+- çalıntı
+- hack
+- fake
+- bot
+- takipçi
+- beğeni
+- izlenme
+- kimlik onaylı
+- reklam hesabı
+- bahis
+- kumar
+- crack
+- keygen
+- cheat
+- hile
+- aimbot
+- wallhack
+
+İşlevler:
+- Kelime ekle
+- Kelime sil
+- Kelimeyi aktif/pasif yap
+- Eşleşen ilanları görüntüle
+- Otomatik incelemeye düşür
+
+11. RİSK RAPORLARI
+
+Gösterilecekler:
+- Yüksek riskli işlemler
+- Riskli satıcılar
+- Çok şikayet alan satıcılar
+- Çok iade isteyen alıcılar
+- Şüpheli ödeme davranışı
+- Yasaklı kelimeye takılan ilanlar
+- Aynı IP’den çoklu hesaplar
+
+12. SİSTEM LOGLARI
+
+Tablo kolonları:
+- Log ID
+- Kullanıcı/admin
+- İşlem türü
+- IP
+- Cihaz
+- Tarih
+- Açıklama
+
+Log türleri:
+- Admin girişi
+- Ürün onayı
+- Ürün reddi
+- Satıcı askıya alma
+- Ödeme müdahalesi
+- İade işlemi
+- Yasaklı kelime ekleme
+- Sistem hatası
+
+GÖRSELLER:
+
+Admin panelde kullanılacak görseller /public/assets/all/ içinden çağrılmalı.
+
+Özellikle şu klasörler kullanılabilir:
+- /assets/all/panel-ikonlari/
+- /assets/all/odeme-cuzdan-guven/
+- /assets/all/bos-durum-gorselleri/
+- /assets/all/urun-karti-rozetleri/
+- /assets/all/kart-ve-kutu-zeminleri/
+
+Görsel kuralları:
+- Panel ikonları sidebar ve dashboard kartlarında kullanılabilir.
+- Risk/uyarı ikonları risk raporlarında kullanılabilir.
+- Ödeme/cüzdan ikonları ödeme yönetiminde kullanılabilir.
+- Boş durum görselleri liste boşsa kullanılabilir.
+- Görseller küçük ve kontrollü ölçüde kullanılmalı.
+- Görseller devasa basılmamalı.
+
+TEKNİK UYGULAMA:
+
+Yeni sayfalar:
+- AdminLogin.tsx
+- AdminDashboard.tsx
+
+Gerekirse yeni componentler:
+- AdminLayout.tsx
+- AdminSidebar.tsx
+- AdminStatCard.tsx
+- AdminTable.tsx
+- RiskBadge.tsx
+
+Route önerisi:
+- /admin/login
+- /admin
+
+MVP güvenlik:
+- Frontend demo kontrolü localStorage role = "admin"
+- Gerçek güvenlik backend JWT/session ile yapılmalı.
+
+KESİNLİKLE YAPMA:
+- Admin paneli herkese açık bırakma.
+- Normal kullanıcı paneliyle admin panelini karıştırma.
+- Admin paneli ana sayfa gibi ürün vitrini yapma.
+- Büyük gereksiz görseller kullanma.
+- Yeni görsel üretme.
+- all.zip dışından rastgele görsel kullanma.
+- Gereksiz kredi harcama.
+
+SONUÇ:
+Yönetim paneli; ürün, kullanıcı, satıcı, sipariş, ödeme, uyuşmazlık, destek, risk ve sistem yönetimini yapabilecek profesyonel bir admin merkezi olarak tasarlanmalı.
+İlk aşamada frontend demo çalışsın; backend bağlanınca gerçek veriyle çalışacak şekilde component yapısı temiz kurulmalı.
+```

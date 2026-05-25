@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1779622837763,
+      "tag": "0000_past_omega_sentinel",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1779641724434,
+      "tag": "0001_handy_peter_quill",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1779667511198,
+      "tag": "0002_high_squadron_supreme",
+      "breakpoints": true
+    }
+  ]
+}

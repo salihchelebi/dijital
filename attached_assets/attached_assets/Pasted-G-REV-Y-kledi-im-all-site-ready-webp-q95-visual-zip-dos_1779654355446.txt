@@ -1,0 +1,536 @@
+GÖREV:
+Yüklediğim all-site-ready-webp-q95-visual.zip dosyasındaki WebP görselleri anasayfada doğru alanlarda kullan.
+
+ÖNEMLİ:
+- Tüm görselleri anasayfaya rastgele doldurma.
+- Her görsel sadece anlamına uygun yerde kullanılacak.
+- WebP dosyalarını kullan.
+- PNG/JPG’ye geri dönüştürme.
+- Şeffaf WebP assetlerin arka planı bozulmayacak.
+- Dosya isimlerini değiştirme.
+- Görseller lazy-load kullanılacak.
+- Hero alanındaki ana görseller hariç diğer assetlerde loading="lazy" kullanılacak.
+- CLS olmaması için tüm img etiketlerinde width ve height mantığı korunacak.
+- Mobilde fazla görsel gösterme; dekoratif görsellerin bir kısmını gizle.
+- Anasayfa temiz, premium, hızlı ve kalabalık olmayan görünsün.
+
+ZIP AÇILINCA ANA KLASÖR:
+site-ready-webp-q95-ayni-klasor-yapisi/
+
+Eğer proje public klasörü kullanıyorsa dosyaları şu mantıkla konumlandır:
+public/assets/all/site-ready-webp-q95-ayni-klasor-yapisi/
+
+Kullanım path örneği:
+"/assets/all/site-ready-webp-q95-ayni-klasor-yapisi/hero1.webp"
+
+
+====================================================
+1) HERO / ANA GİRİŞ ALANI
+====================================================
+
+Anasayfanın en üst sağ tarafındaki büyük görsel için:
+
+Birincil hero görseli:
+site-ready-webp-q95-ayni-klasor-yapisi/hero1.webp
+
+Alternatif / ikinci varyasyon / slider varsa:
+site-ready-webp-q95-ayni-klasor-yapisi/hero2.webp
+
+Üçüncü varyasyon varsa dosya adı bu şekilde:
+site-ready-webp-q95-ayni-klasor-yapisi/heor3.webp
+
+NOT:
+"heor3.webp" dosya adı yanlış yazılmış olabilir ama mevcut dosya adı buysa bu isimle import et.
+Eğer kod tarafında hero3 aranıyorsa ya importu heor3.webp yap ya da dosyayı manuel hero3.webp olarak yeniden adlandır.
+
+Hero alanı kullanım:
+- Sağ tarafta büyük dekoratif pazaryeri görseli.
+- Sol tarafta başlık, açıklama, arama kutusu ve CTA butonları kalacak.
+- Hero görseli 520–680 px genişlik aralığında kullanılmalı.
+- Mobilde hero görseli başlığın altına alınmalı veya küçültülmeli.
+- Hero görseline priority/eager loading verilebilir çünkü ilk ekranda görünüyor.
+
+Hero alanında küçük uçan dekoratif objeler için:
+site-ready-webp-q95-ayni-klasor-yapisi/green-screen-ui-assetleri-seffaf-png-croplanmis/mikro-animasyon-objeleri/mikro-animasyon-objeleri-parlayan-coin-altin-yildiz-isikli-kucuk-obje.webp
+site-ready-webp-q95-ayni-klasor-yapisi/green-screen-ui-assetleri-seffaf-png-croplanmis/mikro-animasyon-objeleri/mikro-animasyon-objeleri-kucuk-yildirim-altin-enerji-parcali-animasyon-obje.webp
+site-ready-webp-q95-ayni-klasor-yapisi/green-screen-ui-assetleri-seffaf-png-croplanmis/mikro-animasyon-objeleri/mikro-animasyon-objeleri-kucuk-kilit-mavi-beyaz-guvenlik-anahtar-deligi-obje.webp
+site-ready-webp-q95-ayni-klasor-yapisi/green-screen-ui-assetleri-seffaf-png-croplanmis/mikro-animasyon-objeleri/mikro-animasyon-objeleri-kucuk-yesil-tik-parlak-onay-isareti-obje.webp
+
+Bu objeler:
+- Hero görselinin çevresinde absolute positioned olarak kullanılabilir.
+- Mobilde 1 veya 2 tanesi gösterilsin, hepsi gösterilmesin.
+- Çok büyük kullanılmasın; 32–64 px arası yeterlidir.
+
+
+====================================================
+2) ARAMA / FİLTRE / SIRALAMA ALANI
+====================================================
+
+Anasayfada hero altında ürün arama veya kategori arama bölümü varsa şu ikonlar kullanılacak:
+
+Kategori filtresi:
+green-screen-ui-assetleri-seffaf-png-croplanmis/filtre-siralama-ikonlari/filtre-siralama-ikonlari-kategori-filtre-huni-mavi-beyaz-altin-ikon.webp
+
+Sıralama:
+green-screen-ui-assetleri-seffaf-png-croplanmis/filtre-siralama-ikonlari/filtre-siralama-ikonlari-siralama-listesi-yukari-asagi-oklu-mavi-altin-ikon.webp
+
+En ucuz:
+green-screen-ui-assetleri-seffaf-png-croplanmis/filtre-siralama-ikonlari/filtre-siralama-ikonlari-en-ucuz-coin-asagi-ok-yildizli-fiyat-ikon.webp
+
+En hızlı:
+green-screen-ui-assetleri-seffaf-png-croplanmis/filtre-siralama-ikonlari/filtre-siralama-ikonlari-en-hizli-kronometre-simsek-mavi-altin-ikon.webp
+
+En güvenilir:
+green-screen-ui-assetleri-seffaf-png-croplanmis/filtre-siralama-ikonlari/filtre-siralama-ikonlari-en-guvenilir-kalkan-yildiz-mavi-beyaz-ikon.webp
+
+Kampanyalı:
+green-screen-ui-assetleri-seffaf-png-croplanmis/filtre-siralama-ikonlari/filtre-siralama-ikonlari-kampanyali-indirim-etiketi-yuzde-isaretli-beyaz-mavi-ikon.webp
+
+Otomatik teslimat:
+green-screen-ui-assetleri-seffaf-png-croplanmis/filtre-siralama-ikonlari/filtre-siralama-ikonlari-otomatik-teslimat-kod-karti-simsek-hizli-ikon.webp
+
+Kullanım:
+- Bu ikonlar filtre chip’lerinin veya küçük bilgi kartlarının solunda 24–40 px kullanılmalı.
+- Ana sayfada hepsini aynı anda büyük göstermeye gerek yok.
+- Desktopta 6–8 filtre gösterilebilir.
+- Mobilde yatay kaydırmalı chip listesi yapılmalı.
+
+
+====================================================
+3) KATEGORİLER / DİJİTAL ÜRÜN TİPLERİ ALANI
+====================================================
+
+“Popüler kategoriler”, “Dijital ürünler”, “Ne satılıyor?” gibi bölümde şu görseller kullanılacak.
+
+Ana kategori kartları:
+
+Oyun cüzdan kodu:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/urun-tipi-gorselleri/urun-tipi-gorselleri-oyun-magazasi-cuzdan-kodu-mavi-gamepad-karti.webp
+
+Oyun hediye kartı:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/urun-tipi-gorselleri/urun-tipi-gorselleri-mavi-oyun-hediye-karti-geometrik-sekiller.webp
+
+Oyun item / skin:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/urun-tipi-gorselleri/urun-tipi-gorselleri-oyun-itemi-skin-kutusu-siyah-altin-kasa.webp
+
+Oyun parası:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/urun-tipi-gorselleri/urun-tipi-gorselleri-jenerik-oyun-parasi-kaskli-coin-kart-gorseli.webp
+
+Antivirüs / güvenlik lisansı:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/urun-tipi-gorselleri/urun-tipi-gorselleri-antivirus-lisans-karti-kalkan-anahtar-guvenlik.webp
+
+Ofis yazılım lisansı:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/urun-tipi-gorselleri/urun-tipi-gorselleri-ofis-yazilim-lisans-karti-turuncu-kup-simgeli.webp
+
+İşletim sistemi lisansı:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/urun-tipi-gorselleri/urun-tipi-gorselleri-isletim-sistemi-lisans-karti-mavi-teknoloji-zemini.webp
+
+Dijital eğlence aboneliği:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/urun-tipi-gorselleri/urun-tipi-gorselleri-dijital-eglence-abonelik-karti-kirmizi-play-simgeli.webp
+
+Müzik aboneliği:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/urun-tipi-gorselleri/urun-tipi-gorselleri-muzik-abonelik-karti-yesil-nota-simgeli.webp
+
+Yayıncı overlay paketi:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/urun-tipi-gorselleri/urun-tipi-gorselleri-yayinci-overlay-paketi-mor-neon-ekran-cercevesi.webp
+
+Kullanım:
+- 6 veya 8 kartlık kategori grid yapısı oluştur.
+- Her kartta üstte görsel, altta kategori adı ve kısa açıklama olsun.
+- Görseller 120–180 px arasında kullanılmalı.
+- Kartlar çok büyük olmamalı.
+- Kategori kartlarında arka plan için ayrıca şu zeminlerden uygun olanlar kullanılabilir:
+
+Kategori kartı zemini:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/kart-ve-kutu-zeminleri/kart-ve-kutu-zeminleri-kategori-karti-mavi-teknoloji-ui-zemini.webp
+
+Fırsat kartı zemini:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/kart-ve-kutu-zeminleri/kart-ve-kutu-zeminleri-firsat-karti-turuncu-enerji-ui-zemini.webp
+
+Premium ürün kartı zemini:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/kart-ve-kutu-zeminleri/kart-ve-kutu-zeminleri-urun-karti-siyah-altin-premium-ui-zemini.webp
+
+
+====================================================
+4) AI ALIŞVERİŞ ASİSTANI ALANI
+====================================================
+
+Anasayfada “AI alışveriş asistanı”, “Sana en uygun ürünü bulalım”, “Akıllı öneriler” gibi bölüm varsa şu görseller kullanılacak.
+
+Ana AI maskot:
+green-screen-ui-assetleri-seffaf-png-croplanmis/ai-alisveris-asistani/ai-alisveris-asistani-robot-maskot-dost-canlisi-oyun-pazaryeri-yardimci-ikon.webp
+
+Kişisel öneri:
+green-screen-ui-assetleri-seffaf-png-croplanmis/ai-alisveris-asistani/ai-alisveris-asistani-kisisel-oneri-profil-robot-rozet-yildizli-ikon.webp
+
+Bütçeye uygun öneri:
+green-screen-ui-assetleri-seffaf-png-croplanmis/ai-alisveris-asistani/ai-alisveris-asistani-butceye-uygun-oneri-cuzdan-sihirli-yildiz-ikon.webp
+
+En ucuz ürün bulma:
+green-screen-ui-assetleri-seffaf-png-croplanmis/ai-alisveris-asistani/ai-alisveris-asistani-en-ucuz-urun-buyutec-fiyat-etiketi-arama-ikon.webp
+
+Stok ve fiyat kontrolü:
+green-screen-ui-assetleri-seffaf-png-croplanmis/ai-alisveris-asistani/ai-alisveris-asistani-stok-fiyat-kontrolu-grafik-kutu-coin-ikon.webp
+
+Güvenilir satıcı önerisi:
+green-screen-ui-assetleri-seffaf-png-croplanmis/ai-alisveris-asistani/ai-alisveris-asistani-guvenilir-satici-kalkan-yildiz-magaza-koruma-ikon.webp
+
+Bölge uyumluluğu:
+green-screen-ui-assetleri-seffaf-png-croplanmis/ai-alisveris-asistani/ai-alisveris-asistani-bolge-uyumlulugu-dunya-konum-pinleri-global-ikon.webp
+
+Kullanım:
+- AI bölümünde solda metin, sağda robot maskot veya tam tersi kullanılabilir.
+- Altında 3 veya 4 küçük özellik kartı göster.
+- Her küçük kartta bir AI ikonu, başlık ve tek satırlık açıklama olsun.
+- AI görselleri 64–180 px arasında kullanılmalı.
+- Bu alan anasayfada güçlü ama sade görünmeli.
+
+
+====================================================
+5) GÜVEN / ÖDEME / OTOMATİK TESLİMAT ALANI
+====================================================
+
+Anasayfada “Neden bizi tercih etmelisin?”, “Güvenli alışveriş”, “Ödeme koruması”, “Anında teslimat” gibi bölümde şu görseller kullanılacak.
+
+Güvenli ödeme:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/odeme-cuzdan-guven/odeme-cuzdan-guven-kredi-karti-odeme-kalkan-onay-ikonu.webp
+
+Escrow / ödeme havuzu:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/odeme-cuzdan-guven/odeme-cuzdan-guven-escrow-odeme-havuzu-kilitli-kasa-ikonu.webp
+
+Alıcı onayı:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/odeme-cuzdan-guven/odeme-cuzdan-guven-alici-onayi-kullanici-kalkan-onay-ikonu.webp
+
+Kod teslim edildi:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/odeme-cuzdan-guven/odeme-cuzdan-guven-kod-teslim-edildi-zarf-kod-karti-ikonu.webp
+
+E-posta doğrulama:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/odeme-cuzdan-guven/odeme-cuzdan-guven-eposta-dogrulama-zarf-kalkan-onay-ikonu.webp
+
+İki faktörlü doğrulama:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/odeme-cuzdan-guven/odeme-cuzdan-guven-iki-faktor-dogrulama-telefon-kilit-kalkan-ikonu.webp
+
+Uyuşmazlık merkezi:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/odeme-cuzdan-guven/odeme-cuzdan-guven-uyusmazlik-merkezi-terazi-uyari-kalkani-ikonu.webp
+
+İade talebi:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/odeme-cuzdan-guven/odeme-cuzdan-guven-iade-talebi-cuzdan-geri-donus-ok-ikonu.webp
+
+Kullanım:
+- Bu bölümde 4 ana güven kartı yeterlidir:
+  1. Güvenli ödeme
+  2. Alıcı onayı
+  3. Otomatik kod teslimatı
+  4. Uyuşmazlık çözümü
+- İkonlar 56–96 px arası olmalı.
+- Çok fazla ikon kullanılırsa anasayfa kalabalık olur.
+- Bu bölümde kullanılabilecek zemin:
+
+Güven kutusu:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/kart-ve-kutu-zeminleri/kart-ve-kutu-zeminleri-guven-kutusu-turkuaz-kalkan-ui-zemini.webp
+
+Ödeme kutusu:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/kart-ve-kutu-zeminleri/kart-ve-kutu-zeminleri-odeme-kutusu-mor-neon-ui-zemini.webp
+
+Anında teslimat kartı:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/kart-ve-kutu-zeminleri/kart-ve-kutu-zeminleri-aninda-teslimat-karti-mavi-simsek-ui-zemini.webp
+
+
+====================================================
+6) ÖNE ÇIKAN ÜRÜN KARTLARI / PAZARYERİ VİTRİNİ
+====================================================
+
+Anasayfada “Öne çıkan ilanlar”, “Popüler ürünler”, “Çok satan dijital ürünler” alanı varsa ürün kartlarında bu görseller kullanılacak.
+
+Ürün kartı ana görselleri için:
+- urun-tipi-gorselleri klasöründeki ilgili ürün görseli kullanılacak.
+
+Rozetler için:
+
+Otomatik teslimat:
+green-screen-ui-assetleri-seffaf-png-croplanmis/urun-karti-rozetleri/urun-karti-rozetleri-otomatik-teslimat-simsek-kod-karti-mavi-rozet.webp
+
+Güvenilir satıcı:
+green-screen-ui-assetleri-seffaf-png-croplanmis/urun-karti-rozetleri/urun-karti-rozetleri-guvenilir-satici-kalkan-yildiz-ikonlu-rozet.webp
+
+Doğrulanmış satıcı:
+green-screen-ui-assetleri-seffaf-png-croplanmis/urun-karti-rozetleri/urun-karti-rozetleri-dogrulanmis-satici-magaza-onay-muhur-rozet.webp
+
+Çok satan:
+green-screen-ui-assetleri-seffaf-png-croplanmis/urun-karti-rozetleri/urun-karti-rozetleri-cok-satan-yukselen-grafik-alevli-rozet.webp
+
+Yeni ilan:
+green-screen-ui-assetleri-seffaf-png-croplanmis/urun-karti-rozetleri/urun-karti-rozetleri-yeni-ilan-parlak-yeni-kart-simgeli-rozet.webp
+
+İndirim:
+green-screen-ui-assetleri-seffaf-png-croplanmis/urun-karti-rozetleri/urun-karti-rozetleri-indirim-etiketi-yuzde-isaretli-turuncu-rozet.webp
+
+Son stok:
+green-screen-ui-assetleri-seffaf-png-croplanmis/urun-karti-rozetleri/urun-karti-rozetleri-son-stok-kutu-unlem-isaretli-sari-rozet.webp
+
+Premium:
+green-screen-ui-assetleri-seffaf-png-croplanmis/urun-karti-rozetleri/urun-karti-rozetleri-premium-tac-yildiz-ikonlu-altin-rozet.webp
+
+Kullanım:
+- Her ürün kartında en fazla 1 veya 2 rozet göster.
+- Tüm rozetleri aynı kartta kullanma.
+- Rozetleri 24–42 px veya küçük pill badge şeklinde kullan.
+- Ürün kartı içinde “Hemen al”, “Sepete ekle” gibi özel buton görseli gerekiyorsa şu dosyalar kullanılabilir:
+
+Sepete ekle:
+green-screen-ui-assetleri-seffaf-png-croplanmis/urun-karti-butonlari/urun-karti-butonlari-sepete-ekle-sepet-ikonlu-koyu-cam-buton.webp
+
+Hemen al:
+green-screen-ui-assetleri-seffaf-png-croplanmis/urun-karti-butonlari/urun-karti-butonlari-hemen-al-simsek-ikonlu-mavi-yesil-buton.webp
+
+Detayları gör:
+green-screen-ui-assetleri-seffaf-png-croplanmis/urun-karti-butonlari/urun-karti-butonlari-detaylari-gor-goz-ikonlu-beyaz-buton.webp
+
+Favorilere ekle:
+green-screen-ui-assetleri-seffaf-png-croplanmis/urun-karti-butonlari/urun-karti-butonlari-favorilere-ekle-kalp-ikonlu-pembe-yuvarlak-buton.webp
+
+NOT:
+Eğer mevcut UI zaten CSS button kullanıyorsa bu buton görsellerini zorla kullanma.
+Asıl butonlar CSS ile yapılmalı, bu görseller sadece dekoratif veya özel vitrin kartlarında kullanılmalı.
+
+
+====================================================
+7) SATICI VİTRİNİ / EN İYİ SATICILAR ALANI
+====================================================
+
+Anasayfada “En iyi satıcılar”, “Güvenilir mağazalar”, “Öne çıkan satıcılar” alanı varsa şu avatar/rozet görselleri kullanılacak.
+
+Genel satıcı:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/satici-karti-gorselleri/satici-karti-gorselleri-genel-satici-magaza-kalkan-mavi-avatar-rozeti.webp
+
+Yıldızlı satıcı:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/satici-karti-gorselleri/satici-karti-gorselleri-genel-satici-magaza-yildiz-altin-avatar-rozeti.webp
+
+Hızlı satıcı:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/satici-karti-gorselleri/satici-karti-gorselleri-hizli-satici-roketli-magaza-avatar-rozeti.webp
+
+Oyun cüzdanı uzmanı:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/satici-karti-gorselleri/satici-karti-gorselleri-oyun-cuzdani-uzmani-coin-wallet-mavi-avatar-varyasyon.webp
+
+Abonelik merkezi:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/satici-karti-gorselleri/satici-karti-gorselleri-abonelik-merkezi-kral-tacli-kullanici-avatar-varyasyon.webp
+
+Rekabetçi oyun uzmanı:
+green-screen-ui-assetleri-seffaf-png-croplanmis4/green_screen_ui_assetleri_seffaf_png_croplanmis/satici-karti-gorselleri/satici-karti-gorselleri-rekabetci-kristal-uzmani-mor-enerji-avatar-rozeti.webp
+
+Kullanım:
+- Satıcı kartlarında avatar gibi 64–96 px kullan.
+- Satıcı kartında rozet, puan, teslimat süresi ve kategori yazsın.
+- Ana sayfada 3 veya 4 satıcı kartı yeterlidir.
+
+
+====================================================
+8) NASIL ÇALIŞIR ALANI
+====================================================
+
+Anasayfada “Nasıl çalışır?” bölümü varsa 3 veya 4 adımlı yapı kur.
+
+Adım 1: Ürünü bul
+Görsel:
+green-screen-ui-assetleri-seffaf-png-croplanmis/filtre-siralama-ikonlari/filtre-siralama-ikonlari-kategori-filtre-huni-mavi-beyaz-altin-ikon.webp
+
+Adım 2: Güvenli ödeme yap
+Görsel:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/odeme-cuzdan-guven/odeme-cuzdan-guven-kredi-karti-odeme-kalkan-onay-ikonu.webp
+
+Adım 3: Kod otomatik teslim edilsin
+Görsel:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/odeme-cuzdan-guven/odeme-cuzdan-guven-kod-teslim-edildi-zarf-kod-karti-ikonu.webp
+
+Adım 4: Alıcı onayı / destek
+Görsel:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/odeme-cuzdan-guven/odeme-cuzdan-guven-alici-onayi-kullanici-kalkan-onay-ikonu.webp
+
+Kullanım:
+- 4 adım yatay kart yapısı desktopta.
+- Mobilde dikey timeline yapısı.
+- İkonlar 56–80 px olmalı.
+
+
+====================================================
+9) DASHBOARD / PANEL ÖNİZLEME ALANI
+====================================================
+
+Eğer anasayfada “Satıcı paneli”, “Alıcı paneli”, “Admin güvenlik paneli” gibi kısa önizleme alanı varsa panel ikonları kullanılabilir.
+
+Satıcı paneli genel bakış:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/panel-ikonlari/panel-ikonlari-satici-paneli-genel-bakis-magaza-analitik-ikonu.webp
+
+Ürün yönetimi:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/panel-ikonlari/panel-ikonlari-satici-paneli-urun-yonetimi-kutu-ayar-ikonu.webp
+
+Sipariş yönetimi:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/panel-ikonlari/panel-ikonlari-satici-paneli-siparis-yonetimi-pano-kutu-ikonu.webp
+
+Stok güncelleme:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/panel-ikonlari/panel-ikonlari-satici-paneli-stok-guncelleme-pano-kutu-ikonu.webp
+
+Admin risk raporları:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/panel-ikonlari/panel-ikonlari-admin-paneli-risk-raporlari-dokuman-kalkan-ikonu.webp
+
+Alıcı siparişlerim:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/panel-ikonlari/panel-ikonlari-alici-paneli-siparislerim-pano-onay-ikonu.webp
+
+Alıcı cüzdan:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/panel-ikonlari/panel-ikonlari-alici-paneli-cuzdanim-kartli-cuzdan-ikonu.webp
+
+Kullanım:
+- Bu alan sadece kısa önizleme olacaksa 3 kart yeterli.
+- Panel ikonları anasayfayı kurumsal gösterir ama fazla kullanılırsa dashboard sayfası gibi görünür.
+- Ana sayfada maksimum 3–6 panel ikonu kullan.
+
+
+====================================================
+10) BOŞ DURUM GÖRSELLERİ
+====================================================
+
+Bu klasördeki görseller anasayfada normal durumda kullanılmayacak.
+Sadece kullanıcı arama yapar ve sonuç bulunamazsa, sepet boşsa veya hata/başarısız işlem varsa kullanılacak.
+
+Arama sonucu yok:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/bos-durum-gorselleri/bos-durum-gorselleri-arama-sonucu-yok-buyutec-carpili-ikonu.webp
+
+Sepet boş:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/bos-durum-gorselleri/bos-durum-gorselleri-sepet-bos-alisveris-arabasi-podyum-ikonu.webp
+
+AI sonuç bulamadı:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/bos-durum-gorselleri/bos-durum-gorselleri-ai-sonuc-bulamadi-robot-soru-isaretli-ikonu.webp
+
+Ödeme başarısız:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/bos-durum-gorselleri/bos-durum-gorselleri-odeme-basarisiz-cuzdan-kart-carpili-ikonu.webp
+
+Ödeme başarılı:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/bos-durum-gorselleri/bos-durum-gorselleri-odeme-basarili-cuzdan-kart-onayli-ikonu.webp
+
+Stok yok:
+green-screen-ui-assetleri-seffaf-png-croplanmis3/bos-durum-gorselleri/bos-durum-gorselleri-stok-yok-kutu-carpili-uyari-ikonu.webp
+
+Kullanım:
+- Bu görselleri ana sayfanın normal görünümünde gösterme.
+- Sadece koşullu empty state bileşenlerinde göster.
+
+
+====================================================
+11) CTA / BUTON GÖRSELLERİ
+====================================================
+
+Ana CTA butonları mümkünse CSS ile yapılsın.
+Ancak dekoratif özel buton görseli kullanılacaksa:
+
+Primary CTA:
+green-screen-ui-assetleri-seffaf-png-croplanmis/buton-sekil-varyasyonlari/buton-sekil-varyasyonlari-buyuk-primary-cta-mavi-mor-parlak-buton.webp
+
+Secondary CTA:
+green-screen-ui-assetleri-seffaf-png-croplanmis/buton-sekil-varyasyonlari/buton-sekil-varyasyonlari-buyuk-secondary-cta-koyu-cam-neon-buton.webp
+
+Güven CTA:
+green-screen-ui-assetleri-seffaf-png-croplanmis/buton-sekil-varyasyonlari/buton-sekil-varyasyonlari-buyuk-guven-cta-yesil-mavi-kalkan-buton.webp
+
+Sepete ekle:
+green-screen-ui-assetleri-seffaf-png-croplanmis/buton-sekil-varyasyonlari/buton-sekil-varyasyonlari-sepete-ekle-koyu-sepet-ikonlu-buton-varyasyonu.webp
+
+Tehlikeli / iptal:
+green-screen-ui-assetleri-seffaf-png-croplanmis/buton-sekil-varyasyonlari/buton-sekil-varyasyonlari-tehlikeli-iptal-kirmizi-carpili-uyari-butonu.webp
+
+Kullanım:
+- Gerçek clickable button HTML/CSS olmalı.
+- Görsel buton kullanılırsa erişilebilirlik için aria-label ve gerçek button etiketi korunmalı.
+- Görseli sadece dekorasyon gibi kullanmak daha iyi.
+
+
+====================================================
+12) ÖNERİLEN ANASAYFA SIRASI
+====================================================
+
+Anasayfa şu sırada düzenlensin:
+
+1. Header
+2. Hero alanı
+   - hero1.webp
+   - küçük mikro animasyon objeleri
+   - arama kutusu
+   - CTA butonları
+
+3. Güven mini barı
+   - güvenli ödeme
+   - otomatik teslimat
+   - doğrulanmış satıcı
+   - alıcı koruması
+
+4. Popüler kategoriler
+   - urun-tipi-gorselleri klasöründeki 6 veya 8 kategori görseli
+
+5. AI alışveriş asistanı
+   - robot maskot
+   - 3 veya 4 AI özellik ikonu
+
+6. Öne çıkan ürünler
+   - ürün tipi görselleri
+   - ürün rozetleri
+   - ürün kartı yapısı
+
+7. Nasıl çalışır?
+   - 4 adım ikonu
+
+8. En iyi satıcılar
+   - satici-karti-gorselleri içinden 3 veya 4 avatar
+
+9. Güven / ödeme / uyuşmazlık çözümü
+   - ödeme-cüzdan-güven ikonları
+
+10. Footer CTA
+
+
+====================================================
+13) KULLANILMAMASI GEREKEN HATALI YAKLAŞIMLAR
+====================================================
+
+- Anasayfada 243 görselin hepsini kullanma.
+- Her kartta çok fazla rozet gösterme.
+- Butonları tamamen görsel yapıp accessibility bozma.
+- Hero dışında büyük görsel yükleme yapma.
+- Aynı ikonun duplicate klasörlerdeki kopyalarını aynı sayfada tekrar tekrar kullanma.
+- Hem green-screen-ui-assetleri-seffaf-png-croplanmis hem de green-screen-ui-assetleri-seffaf-png-croplanmis1 içindeki aynı assetleri birlikte kullanma; biri yeterli.
+- Görselleri CSS background olarak kullanmak gerekiyorsa alt text gerekmeyen dekoratif öğelerde kullan; anlam taşıyan görseller img etiketi olmalı.
+- Görselleri 300–400 px gösterilecek yerde 800+ px render etme.
+- Mobilde hero ve dekoratif objeleri aşırı büyük bırakma.
+
+
+====================================================
+14) TEKNİK UYGULAMA
+====================================================
+
+React/Vite projesinde asset path örneği:
+
+const ASSET_BASE = "/assets/all/site-ready-webp-q95-ayni-klasor-yapisi";
+
+<img
+  src={`${ASSET_BASE}/hero1.webp`}
+  alt="Dijital pazaryeri hero görseli"
+  width="640"
+  height="480"
+/>
+
+Dekoratif görsellerde:
+alt=""
+aria-hidden="true"
+
+Anlam taşıyan ikonlarda:
+alt="Güvenli ödeme"
+alt="Otomatik teslimat"
+alt="AI alışveriş asistanı"
+
+Lazy-load:
+- Hero görseli: loading verilmez veya eager olur.
+- Diğerleri: loading="lazy"
+
+Performans:
+- WebP dosyaları aynen kullanılacak.
+- Gereksiz yeniden sıkıştırma yapılmayacak.
+- Görsel import sistemi bozulursa public path kullanılacak.
+- Dosya yolları büyük/küçük harfe duyarlı kabul edilecek.

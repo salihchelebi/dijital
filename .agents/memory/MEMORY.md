@@ -1,0 +1,4 @@
+- [DB graceful fallback pattern](db-graceful-fallback.md) — always wrap Drizzle queries in try/catch returning [] so missing tables don't 500; router then falls back to SEED_CATEGORIES.
+- [Category DB architecture](category-db-architecture.md) — categories/subCategories tables in drizzle/schema.ts; full CRUD in server/db.ts; tRPC router in server/routers/categoryRouter.ts with public `list` + admin mutations; client uses SEED_CATEGORIES fallback when DB empty.
+- [Modular router structure](modular-routers.md) — server/routers.ts is now a thin combiner; each domain (auth/cart/products/categories/wallet/orders/support/messages/search/seller/admin) lives in server/routers/<domain>Router.ts.
+- [Schema naming rule](schema-naming.md) — DB table/column names must be ASCII camelCase only (no Turkish chars). Table names: sellers, stores, wallets, walletTransactions, payments, productReviews, etc.

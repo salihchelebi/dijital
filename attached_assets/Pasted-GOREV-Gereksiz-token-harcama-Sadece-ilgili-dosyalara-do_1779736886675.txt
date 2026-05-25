@@ -1,0 +1,582 @@
+GOREV:
+Gereksiz token harcama. Sadece ilgili dosyalara dokun. Nokta atisi degisiklik yap. Tum projeyi bastan yazma, framework degistirme, mevcut route/component/tasarim/auth/sepet/admin/satici yapisini bozma.
+
+AMAC:
+Bu Replit projesini hesap.com.tr benzeri ama ozgun, daha gelismis dijital urun, e-pin, hesap, item, hediye karti, ilan pazari, satici, cuzdan, escrow, destek ve admin paneli olan pazaryeri seviyesine cikarmak.
+
+KURAL:
+Veritabani tablo ve sutun adlarinda Turkce noktalı karakter kullanma.
+Dogru: kullanicilar, saticilar, urunler, kategoriler, siparisler
+Yanlis: kullanıcılar, satıcılar, ürünler, kategorıler
+
+ONCE INCELE:
+- client/src/App.tsx
+- client/src/pages/Home.tsx
+- client/src/pages/Categories.tsx
+- client/src/pages/ProductDetail.tsx
+- client/src/pages/Auth.tsx
+- client/src/pages/VerifyEmail.tsx
+- client/src/pages/SelectRole.tsx
+- client/src/pages/AdminDashboard.tsx
+- client/src/pages/SellerPanel.tsx
+- client/src/pages/SellerAddProduct.tsx
+- client/src/components/admin/BulkUploadSection.tsx
+- client/src/components/admin/CategorySection.tsx
+- server/server/routers.ts
+- server/server/db.ts
+- drizzle/drizzle/schema.ts
+- client/src/lib/assets.ts
+- public/assets/all/
+
+MEVCUT SISTEMI BOZMADAN YAP:
+Mevcut tablo varsa silme. Geriye uyumlu migration yap. Mock data gerekiyorsa fallback olarak kalabilir ama once gercek API/DB kullanilsin.
+
+
+====================================================
+1) AUTH / GIRIS / KULLANICI / YETKI TABLOLARI
+====================================================
+
+kullanicilar
+- id, open_id, ad, soyad, email, telefon, sifre_hash, rol, email_dogrulandi, telefon_dogrulandi, aktif, son_giris_tarihi, created_at, updated_at
+
+email_dogrulamalari
+- id, kullanici_id, email, kod, kullanildi, son_kullanim_tarihi, created_at
+
+oturumlar
+- id, kullanici_id, token_hash, ip_adresi, user_agent, son_kullanim_tarihi, created_at
+
+giris_loglari
+- id, kullanici_id, email, basarili, ip_adresi, user_agent, created_at
+
+iki_faktor_kodlari
+- id, kullanici_id, kod, kullanildi, son_kullanim_tarihi, created_at
+
+roller
+- id, ad, aciklama, aktif
+
+rol_yetkileri
+- id, rol_id, yetki_anahtari, aciklama
+
+kullanici_profilleri
+- id, kullanici_id, avatar_url, dogum_tarihi, ulke, sehir, bio, created_at, updated_at
+
+
+====================================================
+2) KATEGORI / ALT KATEGORI / FILTRE TABLOLARI
+====================================================
+
+kategoriler
+- id, ust_kategori_id, ad, slug, aciklama, ikon, gorsel_url, sira, aktif, vitrine_cikar, meta_baslik, meta_aciklama, created_at, updated_at
+
+alt_kategoriler
+- id, kategori_id, ad, slug, aciklama, ikon, gorsel_url, sira, aktif, created_at, updated_at
+
+kategori_filtre_gruplari
+- id, kategori_id, alt_kategori_id, anahtar, baslik, tip, coklu_secim, zorunlu, sira, aktif, created_at, updated_at
+
+kategori_filtre_secenekleri
+- id, filtre_grup_id, etiket, deger, sira, aktif, created_at, updated_at
+
+urun_filtre_degerleri
+- id, urun_id, filtre_grup_id, filtre_secenek_id, deger_metin, deger_sayi, deger_bool, created_at
+
+kategori_seo_icerikleri
+- id, kategori_id, alt_kategori_id, meta_baslik, meta_aciklama, seo_metni, sss_json, aktif, created_at, updated_at
+
+NOT:
+Eger eski tablolar categories, subCategories, categoryFilters olarak varsa bunlari direkt bozma; yeni standart adlara uyumlu migration veya API alias katmani kur.
+
+
+====================================================
+3) URUN / ILAN / VARYANT TABLOLARI
+====================================================
+
+urunler
+- id, satici_id, magaza_id, kategori_id, alt_kategori_id, baslik, slug, kisa_aciklama, detayli_aciklama, fiyat, eski_fiyat, indirim_orani, para_birimi, stok_adedi, bolge, teslimat_tipi, otomatik_teslimat, durum, aktif, risk_skoru, seo_title, seo_description, garanti_suresi, iade_kosulu, alicidan_istenecek_bilgiler, satis_sayisi, ortalama_puan, yorum_sayisi, goruntulenme_sayisi, created_at, updated_at
+
+urun_gorselleri
+- id, urun_id, gorsel_url, alt_metin, sira, ana_gorsel, created_at
+
+urun_varyantlari
+- id, urun_id, ad, fiyat, eski_fiyat, stok_adedi, bolge, aktif, created_at, updated_at
+
+urun_teslimat_alanlari
+- id, urun_id, alan_adi, alan_tipi, zorunlu, placeholder, sira, aktif, created_at
+
+urun_kodlari
+- id, urun_id, kod, kullanildi, kullanici_id, siparis_id, kullanilma_tarihi, created_at
+
+urun_rozetleri
+- id, urun_id, rozet_tipi, baslik, aktif, created_at
+
+urun_yorumlari
+- id, urun_id, kullanici_id, siparis_id, puan, yorum, aktif, created_at
+
+urun_soru_cevaplari
+- id, urun_id, kullanici_id, soru, cevap, cevaplayan_id, aktif, created_at, updated_at
+
+urun_favorileri
+- id, kullanici_id, urun_id, created_at
+
+fiyat_alarmlari
+- id, kullanici_id, urun_id, hedef_fiyat, aktif, created_at, updated_at
+
+fiyat_gecmisi
+- id, urun_id, eski_fiyat, yeni_fiyat, degistiren_id, created_at
+
+stok_hareketleri
+- id, urun_id, tip, miktar, onceki_stok, sonraki_stok, aciklama, created_at
+
+
+====================================================
+4) SATICI / MAGAZA TABLOLARI
+====================================================
+
+saticilar
+- id, kullanici_id, durum, dogrulanmis, puan, satis_sayisi, iade_orani, sikayet_sayisi, ortalama_teslimat_suresi, created_at, updated_at
+
+magazalar
+- id, satici_id, magaza_adi, magaza_slug, aciklama, avatar_url, kapak_url, puan, satis_sayisi, dogrulanmis, cevrimici, komisyon_orani, bakiye, aktif, created_at, updated_at
+
+magaza_dogrulamalari
+- id, magaza_id, belge_tipi, belge_url, durum, red_nedeni, created_at, updated_at
+
+magaza_rozetleri
+- id, magaza_id, rozet_tipi, baslik, aktif, created_at
+
+magaza_yorumlari
+- id, magaza_id, kullanici_id, siparis_id, puan, yorum, aktif, created_at
+
+magaza_istatistikleri
+- id, magaza_id, toplam_satis, toplam_gelir, ortalama_puan, iade_orani, gec_teslimat_orani, updated_at
+
+
+====================================================
+5) SEPET / FAVORI / KUPON / KAMPANYA TABLOLARI
+====================================================
+
+sepet_ogeleri
+- id, kullanici_id, urun_id, adet, birim_fiyat, created_at, updated_at
+
+favoriler
+- id, kullanici_id, urun_id, created_at
+
+kuponlar
+- id, kod, indirim_tipi, indirim_degeri, min_sepet_tutari, kullanim_limiti, kullanilan_adet, baslangic_tarihi, bitis_tarihi, aktif, created_at
+
+kupon_kullanimlari
+- id, kupon_id, kullanici_id, siparis_id, indirim_tutari, created_at
+
+kampanyalar
+- id, baslik, aciklama, baslangic_tarihi, bitis_tarihi, aktif, created_at, updated_at
+
+urun_kampanyalari
+- id, kampanya_id, urun_id, indirim_tipi, indirim_degeri, aktif, created_at
+
+
+====================================================
+6) SIPARIS / TESLIMAT TABLOLARI
+====================================================
+
+siparisler
+- id, alici_id, toplam_tutar, indirim_tutari, net_tutar, para_birimi, durum, odeme_durumu, teslimat_durumu, created_at, updated_at
+
+siparis_kalemleri
+- id, siparis_id, urun_id, satici_id, magaza_id, adet, birim_fiyat, toplam_fiyat, teslimat_tipi, teslim_edildi, teslim_tarihi, created_at
+
+siparis_teslimatlari
+- id, siparis_kalemi_id, teslimat_tipi, teslimat_icerigi, durum, teslim_tarihi, created_at
+
+teslimat_loglari
+- id, siparis_kalemi_id, eski_durum, yeni_durum, aciklama, created_at
+
+siparis_mesajlari
+- id, siparis_id, gonderen_id, mesaj, created_at
+
+siparis_durum_gecmisi
+- id, siparis_id, eski_durum, yeni_durum, degistiren_id, aciklama, created_at
+
+
+====================================================
+7) ODEME / CUZDAN / ESCROW / IADE TABLOLARI
+====================================================
+
+cuzdanlar
+- id, kullanici_id, bakiye, cekilebilir_bakiye, para_birimi, created_at, updated_at
+
+cuzdan_hareketleri
+- id, cuzdan_id, kullanici_id, tip, tutar, aciklama, referans_tipi, referans_id, created_at
+
+odemeler
+- id, siparis_id, kullanici_id, tutar, para_birimi, odeme_yontemi, durum, referans_no, created_at, updated_at
+
+odeme_loglari
+- id, odeme_id, durum, mesaj, ham_cevap_json, created_at
+
+escrow_hareketleri
+- id, siparis_id, satici_id, tutar, durum, serbest_birakilma_tarihi, created_at
+
+para_cekme_talepleri
+- id, satici_id, tutar, iban, hesap_sahibi, durum, admin_notu, created_at, updated_at
+
+iadeler
+- id, siparis_id, siparis_kalemi_id, alici_id, satici_id, sebep, aciklama, durum, iade_tutari, created_at, updated_at
+
+komisyonlar
+- id, siparis_kalemi_id, satici_id, oran, tutar, created_at
+
+
+====================================================
+8) ILAN PAZARI TABLOLARI
+====================================================
+
+ilanlar
+- id, kullanici_id, satici_id, kategori_id, alt_kategori_id, baslik, slug, aciklama, fiyat, durum, risk_skoru, aktif, created_at, updated_at
+
+ilan_gorselleri
+- id, ilan_id, gorsel_url, alt_metin, sira, created_at
+
+ilan_denetimleri
+- id, ilan_id, admin_id, durum, not_metni, created_at
+
+ilan_raporlari
+- id, ilan_id, kullanici_id, sebep, aciklama, durum, created_at, updated_at
+
+
+====================================================
+9) DEGERLENDIRME / DESTEK / UYUSMAZLIK TABLOLARI
+====================================================
+
+degerlendirmeler
+- id, urun_id, satici_id, magaza_id, kullanici_id, siparis_id, puan, yorum, aktif, created_at
+
+destek_talepleri
+- id, kullanici_id, siparis_id, konu, mesaj, durum, oncelik, created_at, updated_at
+
+destek_mesajlari
+- id, destek_talebi_id, gonderen_id, mesaj, ek_url, created_at
+
+uyusmazliklar
+- id, siparis_id, alici_id, satici_id, sebep, aciklama, durum, karar, created_at, updated_at
+
+uyusmazlik_kanitlari
+- id, uyusmazlik_id, yukleyen_id, dosya_url, aciklama, created_at
+
+uyusmazlik_kararlari
+- id, uyusmazlik_id, admin_id, karar, aciklama, created_at
+
+
+====================================================
+10) MESAJ / BILDIRIM / E-POSTA TABLOLARI
+====================================================
+
+konusmalar
+- id, alici_id, satici_id, siparis_id, son_mesaj, created_at, updated_at
+
+mesajlar
+- id, konusma_id, gonderen_id, mesaj, okundu, created_at
+
+bildirimler
+- id, kullanici_id, baslik, mesaj, tip, okundu, hedef_url, created_at
+
+email_gonderim_loglari
+- id, kullanici_id, email, konu, durum, hata_mesaji, created_at
+
+
+====================================================
+11) ADMIN / MODERASYON / RISK / LOG TABLOLARI
+====================================================
+
+admin_islem_loglari
+- id, admin_id, islem, hedef_tablo, hedef_id, aciklama, created_at
+
+yasakli_kelimeler
+- id, kelime, kategori, aksiyon, aktif, created_at
+
+risk_kurallari
+- id, ad, anahtar, aciklama, puan, aktif, created_at, updated_at
+
+risk_loglari
+- id, hedef_tipi, hedef_id, risk_puani, sebep, durum, created_at, updated_at
+
+sistem_loglari
+- id, seviye, kaynak, mesaj, detay_json, created_at
+
+denetim_loglari
+- id, kullanici_id, islem, hedef_tablo, hedef_id, eski_deger, yeni_deger, ip_adresi, user_agent, created_at
+
+guvenlik_olaylari
+- id, kullanici_id, olay_tipi, aciklama, ip_adresi, user_agent, risk_puani, created_at
+
+
+====================================================
+12) TOPLU YUKLEME / ENTEGRASYON / SITE AYARLARI
+====================================================
+
+toplu_yukleme_isleri
+- id, kullanici_id, dosya_adi, durum, toplam_satir, basarili_satir, hatali_satir, hata_raporu_url, created_at, updated_at
+
+site_ayarlari
+- id, anahtar, deger, tip, aciklama, aktif, created_at, updated_at
+
+vitrin_bannerlari
+- id, baslik, aciklama, gorsel_url, hedef_url, konum, sira, aktif, baslangic_tarihi, bitis_tarihi, created_at
+
+arama_loglari
+- id, kullanici_id, arama_metni, kategori_id, sonuc_sayisi, ip_adresi, created_at
+
+api_entegrasyonlari
+- id, ad, servis_tipi, api_key_sifreli, ayarlar_json, aktif, created_at, updated_at
+
+
+====================================================
+13) SEO / SAYFA / YASAL ICERIK TABLOLARI
+====================================================
+
+seo_sayfalari
+- id, slug, baslik, meta_baslik, meta_aciklama, icerik, aktif, created_at, updated_at
+
+sss_icerikleri
+- id, hedef_tipi, hedef_id, soru, cevap, sira, aktif, created_at
+
+yasal_sayfalar
+- id, slug, baslik, icerik, aktif, created_at, updated_at
+
+
+====================================================
+14) ROUTE EKSILERI
+====================================================
+
+App.tsx icine eksik route’lari ekle:
+- /marketplace
+- /deals
+- /help
+- /search
+- /wallet
+- /cart
+- /buyer
+- /orders
+- /messages
+- /notifications
+- /seller/products
+- /seller/orders
+- /seller/wallet
+- /seller/settings
+- /admin/categories
+- /admin/filters
+- /admin/products
+- /admin/orders
+- /admin/payments
+- /admin/disputes
+- /admin/support
+- /admin/seo
+- /admin/logs
+
+
+====================================================
+15) BACKEND TALIMATI
+====================================================
+
+server/server/routers.ts yapisini modulerlestir:
+- authRouter
+- categoryRouter
+- productRouter
+- cartRouter
+- orderRouter
+- walletRouter
+- sellerRouter
+- adminRouter
+- supportRouter
+- messageRouter
+- searchRouter
+
+server/server/db.ts tek dosyada cok buyurse server/db/ altinda modullere ayir.
+
+Gerekli API’ler:
+- kategori listele/ekle/guncelle/sil
+- alt kategori listele/ekle/guncelle/sil
+- filtre grubu ve filtre secenegi yonet
+- urun listele, filtrele, detay getir
+- urun ekle/guncelle/sil
+- sepet islemleri
+- siparis olustur
+- odeme/cuzdan islemleri
+- admin moderasyon islemleri
+- destek/uyusmazlik islemleri
+- mesaj/bildirim islemleri
+- arama/autocomplete islemleri
+
+
+====================================================
+16) FRONTEND TALIMATI
+====================================================
+
+Categories.tsx:
+- Mock kategoriyle kalmasin.
+- Kategori listesi DB/API’den gelsin.
+- Desktopta sol filtre sidebar + ust siralama bar olsun.
+- Mobilde filtre bottom sheet/drawer olsun.
+- Urun grid desktopta 5 kolon x 3 satir minimum 15 urun gostersin.
+- URL query desteklensin.
+
+Home.tsx:
+- Kategori kartlari, vitrin bannerlari, gunun firsatlari ve populer urunler API’den gelsin.
+
+ProductDetail.tsx:
+- Urun slug/id ile API’den gelsin.
+- Gorseller, varyantlar, bolge sekmeleri, teslimat alanlari, satici karti, yorumlar, SSS ve benzer urunler olsun.
+
+SellerAddProduct.tsx:
+- Kategori/alt kategori/filtre alanlari API’den gelsin.
+- Otomatik teslimat icin kod havuzu yukleme desteklensin.
+
+AdminDashboard ve CategorySection:
+- Mock data yerine gercek API kullan.
+- Kategori, filtre, urun, siparis, odeme, destek, uyusmazlik ve risk yonetimi gercek veriyle calissin.
+
+BulkUploadSection:
+- Excel yukleme backend’e baglansin.
+- En fazla 500 satir yuklensin.
+- Hatali satirlar DB’ye yazilmasin.
+- Sonuc toplu_yukleme_isleri tablosuna kaydedilsin.
+
+
+====================================================
+17) KATEGORI / FILTRE DAVRANISI
+====================================================
+
+Ana kategoriler seed edilsin:
+- Oyun Para Birimleri
+- Hediye Kartlari
+- Abonelikler
+- Yazilim Lisanslari
+- Oyun Itemleri
+- Sosyal Medya
+- Dijital Hizmetler
+
+Sosyal Medya alt kategorileri:
+- Instagram
+- TikTok
+- YouTube
+- Twitter X
+- Facebook
+- Telegram
+- Spotify
+- Twitch
+- Kick
+- LinkedIn
+- Reddit
+- Snapchat
+- Tinder
+- Pinterest
+- SoundCloud
+
+Filtreler kategoriye gore degissin:
+- Sosyal Medya: hizmet_tipi, lokasyon, garanti, miktar, platform, turk_yabanci_organik
+- Oyun Para Birimleri: oyun, platform, bolge, sunucu, teslimat_tipi, stok
+- Hediye Kartlari: platform, kart_tutari, bolge, para_birimi, kod_teslimati
+- Abonelikler: platform, sure, hesap_tipi, bolge, kullanim_tipi
+- Yazilim Lisanslari: lisans_tipi, cihaz_sayisi, isletim_sistemi, aktivasyon_tipi
+- Oyun Itemleri: oyun, item_turu, nadirlik, sunucu, teslimat_tipi
+- Dijital Hizmetler: hizmet_tipi, teslimat_suresi, revizyon, garanti
+
+Ortak filtreler:
+- fiyat_min
+- fiyat_max
+- bolge
+- teslimat_tipi
+- otomatik_teslimat
+- stokta_var
+- indirimli
+- satici_puani
+- siralama
+
+
+====================================================
+18) UI / UX / ASSET KURALLARI
+====================================================
+
+Mevcut tasarimi bozma.
+public/assets/all/ altindaki WebP assetleri kullan.
+Yeni gorsel uretme.
+
+Asset kullanim:
+- hero gorselleri anasayfada
+- filtre ikonlari filtre/siralama alaninda
+- urun tipi gorselleri kategori/urun kartlarinda
+- odeme/cuzdan/guven ikonlari odeme ve guven alaninda
+- panel ikonlari admin/satici dashboard’da
+- bos durum gorselleri bos liste ekranlarinda
+- urun rozetleri urun kartlarinda
+
+Hover efektleri:
+- Naif olsun.
+- Layout kaymasi yapmasin.
+- transform/opacity kullan.
+- prefers-reduced-motion destekle.
+
+
+====================================================
+19) GUVENLIK / MODERASYON
+====================================================
+
+Mutlaka uygula:
+- Yasakli kelime kontrolu
+- Risk skoru
+- Admin denetimi
+- Site disi iletisim uyarisi
+- Kisisel veri paylasmayin uyarisi
+- Supheli odeme kontrolu
+- Coklu hesap/IP kontrolu
+- Satici askiya alma
+- Urun askiya alma
+- Uyuşmazlik gecmisi
+- Kod goruntuleme logu
+
+Yasak/riskli urunler:
+- Kumar
+- Bahis
+- Yasa disi urun
+- Calinti hesap
+- Hile
+- Crack
+- Keygen
+- Adult icerik
+- Silah
+- Uyusturucu
+
+
+====================================================
+20) ONCELIK SIRASI
+====================================================
+
+Once bunlari yap:
+1. DB schema ve migration
+2. kategori/filtre/urun/satici/siparis/odeme cekirdek tablolari
+3. backend routerlar
+4. Categories.tsx gercek API + 5x3 grid + filtre
+5. SellerAddProduct kategori/filtre entegrasyonu
+6. Admin kategori/filtre yonetimi
+7. ProductDetail API entegrasyonu
+8. Cart/Wallet/Orders temel sayfalari
+9. destek/mesaj/bildirim temel yapisi
+10. admin/seller panel gerçek veriye baglama
+11. build/test
+
+
+====================================================
+21) SON RAPOR
+====================================================
+
+Uzun rapor yazma.
+Sadece sunlari yaz:
+1. Degisen dosyalar
+2. Eklenen tablolar
+3. Eklenen route’lar
+4. Eklenen API endpointleri
+5. Guncellenen frontend sayfalari
+6. Build/test sonucu
+7. Sonraki faza kalan işler
+
+NOT:
+Kodun çok belli olmayan ama makul bir yerinde yorum satırı olarak şu ibare yer alsın: "Yazilimci: Salih Celebi". Bu ibare çalışma mantığını bozmayacak, kullanıcı arayüzünde görünmeyecek ve sadece kaynak kod içinde küçük bir sahiplik notu olarak kalacak.

@@ -1,0 +1,527 @@
+GOREV:
+Gereksiz token harcama. Sadece veritabani semasi, migration, seed ve ilgili backend dosyalarina dokun. Tum projeyi bastan yazma. Nokta atisi calis.
+
+AMAÇ:
+Dijital pazaryeri icin kategori + filtre + giris + urun + siparis + odeme + satici + destek + admin + log yapisini tasiyacak dogru veritabani tablolari olustur.
+
+KURAL:
+Tablo ve sutun adlari Turkce kelime olacak ama Turkce karakter kullanilmayacak.
+Dogru: saticilar, urunler, kategoriler, alt_kategoriler
+Yanlis: satıcılar, ürünler
+
+Mevcut tablo varsa silme; geriye uyumlu migration yap.
+
+
+====================================================
+1) GIRIS / KULLANICI / YETKI TABLOLARI
+====================================================
+
+kullanicilar
+- id
+- open_id
+- ad
+- soyad
+- email
+- telefon
+- sifre_hash
+- rol
+- email_dogrulandi
+- telefon_dogrulandi
+- aktif
+- son_giris_tarihi
+- created_at
+- updated_at
+
+email_dogrulamalari
+- id
+- kullanici_id
+- email
+- kod
+- kullanildi
+- son_kullanim_tarihi
+- created_at
+
+oturumlar
+- id
+- kullanici_id
+- token_hash
+- ip_adresi
+- user_agent
+- son_kullanim_tarihi
+- created_at
+
+roller
+- id
+- ad
+- aciklama
+- aktif
+
+rol_yetkileri
+- id
+- rol_id
+- yetki_anahtari
+- aciklama
+
+
+====================================================
+2) KATEGORI / ALT KATEGORI / FILTRE TABLOLARI
+====================================================
+
+kategoriler
+- id
+- ust_kategori_id
+- ad
+- slug
+- aciklama
+- ikon
+- gorsel_url
+- sira
+- aktif
+- vitrine_cikar
+- meta_baslik
+- meta_aciklama
+- created_at
+- updated_at
+
+alt_kategoriler
+- id
+- kategori_id
+- ad
+- slug
+- aciklama
+- ikon
+- gorsel_url
+- sira
+- aktif
+- created_at
+- updated_at
+
+kategori_filtre_gruplari
+- id
+- kategori_id
+- alt_kategori_id
+- anahtar
+- baslik
+- tip
+- coklu_secim
+- zorunlu
+- sira
+- aktif
+- created_at
+- updated_at
+
+kategori_filtre_secenekleri
+- id
+- filtre_grup_id
+- etiket
+- deger
+- sira
+- aktif
+- created_at
+- updated_at
+
+urun_filtre_degerleri
+- id
+- urun_id
+- filtre_grup_id
+- filtre_secenek_id
+- deger_metin
+- deger_sayi
+- deger_bool
+- created_at
+
+
+====================================================
+3) URUN / ILAN TABLOLARI
+====================================================
+
+urunler
+- id
+- satici_id
+- kategori_id
+- alt_kategori_id
+- baslik
+- slug
+- aciklama
+- kisa_aciklama
+- fiyat
+- eski_fiyat
+- para_birimi
+- stok
+- teslimat_tipi
+- otomatik_teslimat
+- durum
+- aktif
+- puan
+- yorum_sayisi
+- satis_sayisi
+- garanti_gun
+- lokasyon
+- risk_puani
+- created_at
+- updated_at
+
+urun_gorselleri
+- id
+- urun_id
+- gorsel_url
+- alt_metin
+- sira
+- ana_gorsel
+- created_at
+
+urun_rozetleri
+- id
+- urun_id
+- rozet_tipi
+- baslik
+- aktif
+- created_at
+
+urun_kodlari
+- id
+- urun_id
+- kod
+- kullanildi
+- kullanici_id
+- siparis_id
+- kullanilma_tarihi
+- created_at
+
+
+====================================================
+4) SATICI / MAGAZA TABLOLARI
+====================================================
+
+satici_profilleri
+- id
+- kullanici_id
+- magaza_adi
+- magaza_slug
+- aciklama
+- avatar_url
+- kapak_url
+- puan
+- satis_sayisi
+- dogrulanmis
+- cevrimici
+- komisyon_orani
+- bakiye
+- aktif
+- created_at
+- updated_at
+
+satici_dogrulamalari
+- id
+- satici_id
+- belge_tipi
+- belge_url
+- durum
+- red_nedeni
+- created_at
+- updated_at
+
+satici_bakiye_hareketleri
+- id
+- satici_id
+- siparis_id
+- tip
+- tutar
+- aciklama
+- durum
+- created_at
+
+
+====================================================
+5) SEPET / FAVORI / KUPON TABLOLARI
+====================================================
+
+sepet_ogeleri
+- id
+- kullanici_id
+- urun_id
+- adet
+- birim_fiyat
+- created_at
+- updated_at
+
+favoriler
+- id
+- kullanici_id
+- urun_id
+- created_at
+
+kuponlar
+- id
+- kod
+- indirim_tipi
+- indirim_degeri
+- min_sepet_tutari
+- kullanim_limiti
+- kullanilan_adet
+- baslangic_tarihi
+- bitis_tarihi
+- aktif
+- created_at
+
+kupon_kullanimlari
+- id
+- kupon_id
+- kullanici_id
+- siparis_id
+- indirim_tutari
+- created_at
+
+
+====================================================
+6) SIPARIS / TESLIMAT TABLOLARI
+====================================================
+
+siparisler
+- id
+- alici_id
+- toplam_tutar
+- indirim_tutari
+- net_tutar
+- para_birimi
+- durum
+- odeme_durumu
+- teslimat_durumu
+- created_at
+- updated_at
+
+siparis_kalemleri
+- id
+- siparis_id
+- urun_id
+- satici_id
+- adet
+- birim_fiyat
+- toplam_fiyat
+- teslimat_tipi
+- teslim_edildi
+- teslim_tarihi
+- created_at
+
+teslimatlar
+- id
+- siparis_kalemi_id
+- teslimat_tipi
+- teslimat_icerigi
+- durum
+- teslim_tarihi
+- created_at
+
+
+====================================================
+7) ODEME / ESCROW / IADE TABLOLARI
+====================================================
+
+odeme_islemleri
+- id
+- siparis_id
+- kullanici_id
+- tutar
+- para_birimi
+- odeme_yontemi
+- durum
+- referans_no
+- created_at
+- updated_at
+
+escrow_hareketleri
+- id
+- siparis_id
+- satici_id
+- tutar
+- durum
+- serbest_birakilma_tarihi
+- created_at
+
+iadeler
+- id
+- siparis_id
+- siparis_kalemi_id
+- alici_id
+- satici_id
+- sebep
+- aciklama
+- durum
+- iade_tutari
+- created_at
+- updated_at
+
+
+====================================================
+8) DEGERLENDIRME / DESTEK / UYUSMAZLIK TABLOLARI
+====================================================
+
+degerlendirmeler
+- id
+- urun_id
+- satici_id
+- kullanici_id
+- siparis_id
+- puan
+- yorum
+- aktif
+- created_at
+
+destek_talepleri
+- id
+- kullanici_id
+- siparis_id
+- konu
+- mesaj
+- durum
+- oncelik
+- created_at
+- updated_at
+
+destek_mesajlari
+- id
+- destek_talebi_id
+- gonderen_id
+- mesaj
+- ek_url
+- created_at
+
+uyusmazliklar
+- id
+- siparis_id
+- alici_id
+- satici_id
+- sebep
+- aciklama
+- durum
+- karar
+- created_at
+- updated_at
+
+
+====================================================
+9) BILDIRIM / MESAJ / E-POSTA TABLOLARI
+====================================================
+
+bildirimler
+- id
+- kullanici_id
+- baslik
+- mesaj
+- tip
+- okundu
+- hedef_url
+- created_at
+
+mesajlasmalar
+- id
+- alici_id
+- satici_id
+- siparis_id
+- son_mesaj
+- created_at
+- updated_at
+
+mesajlar
+- id
+- mesajlasma_id
+- gonderen_id
+- mesaj
+- okundu
+- created_at
+
+email_gonderim_loglari
+- id
+- kullanici_id
+- email
+- konu
+- durum
+- hata_mesaji
+- created_at
+
+
+====================================================
+10) ADMIN / RISK / LOG / TOPLU YUKLEME TABLOLARI
+====================================================
+
+admin_islemleri
+- id
+- admin_id
+- islem
+- hedef_tablo
+- hedef_id
+- aciklama
+- created_at
+
+risk_kurallari
+- id
+- ad
+- anahtar
+- aciklama
+- puan
+- aktif
+- created_at
+- updated_at
+
+risk_raporlari
+- id
+- hedef_tipi
+- hedef_id
+- risk_puani
+- sebep
+- durum
+- created_at
+- updated_at
+
+toplu_yukleme_isleri
+- id
+- kullanici_id
+- dosya_adi
+- durum
+- toplam_satir
+- basarili_satir
+- hatali_satir
+- hata_raporu_url
+- created_at
+- updated_at
+
+denetim_loglari
+- id
+- kullanici_id
+- islem
+- hedef_tablo
+- hedef_id
+- eski_deger
+- yeni_deger
+- ip_adresi
+- user_agent
+- created_at
+
+
+====================================================
+ILK ASAMADA MUTLAKA OLUSTURULACAK CEKIRDEK TABLOLAR
+====================================================
+
+Once hepsini yapmak zor gelirse ilk asamada su tablolari kesin olustur:
+
+1. kullanicilar
+2. satici_profilleri
+3. kategoriler
+4. alt_kategoriler
+5. kategori_filtre_gruplari
+6. kategori_filtre_secenekleri
+7. urunler
+8. urun_gorselleri
+9. urun_filtre_degerleri
+10. urun_kodlari
+11. sepet_ogeleri
+12. siparisler
+13. siparis_kalemleri
+14. odeme_islemleri
+15. degerlendirmeler
+16. bildirimler
+17. destek_talepleri
+18. denetim_loglari
+
+SONUC:
+Bu tablolarla kategori, filtreleme, giris, satici, urun, sepet, siparis, odeme, destek, admin ve log sistemi ileride bozulmadan genisletilebilir.

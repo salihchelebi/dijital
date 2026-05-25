@@ -1,0 +1,281 @@
+GÖREV:
+Projeye Excel ile toplu ürün yükleme özelliği ekle.
+
+AMAÇ:
+Satıcılar ve /admin üzerinden giriş yapan yöneticiler, Excel şablonu kullanarak toplu ürün ekleyebilsin. Tek seferde en fazla 500 ürün yüklenebilmelidir.
+
+YETKİ KURALI:
+
+1. /admin ile giriş yapan yönetici:
+   - Yeni kategori oluşturabilmeli.
+   - Mevcut kategorileri düzenleyebilmeli.
+   - Yeni ürün ekleyebilmeli.
+   - Excel ile toplu ürün yükleyebilmeli.
+   - Ürünleri herhangi bir satıcıya/mağazaya atayabilmeli.
+   - Hatalı ürünleri onaylamadan önce inceleyebilmeli.
+
+2. /login ile giriş yapan satıcı:
+   - Sadece kendi profiline erişebilmeli.
+   - Sadece kendi mağazasına ürün ekleyebilmeli.
+   - Excel ile sadece kendi mağazası için toplu ürün yükleyebilmeli.
+   - Başka satıcının mağazasına ürün ekleyememeli.
+   - Yeni kategori oluşturamamalı.
+   - Sadece admin tarafından açılmış kategorilerden seçim yapabilmeli.
+
+EXCEL ŞABLONU:
+
+Yönetim panelinde ve satıcı panelinde “Excel Şablonu İndir” butonu olsun.
+
+Şablon dosya adı:
+urun-yukleme-sablonu.xlsx
+
+Excel kolonları şu şekilde olsun:
+
+1. kategori
+2. alt_kategori
+3. urun_adi
+4. kisa_aciklama
+5. detayli_aciklama
+6. fiyat
+7. eski_fiyat
+8. stok_adedi
+9. teslimat_tipi
+10. bolge
+11. urun_tipi
+12. otomatik_teslimat
+13. kod_listesi
+14. satici_sku
+15. garanti_suresi
+16. iade_kosulu
+17. durum
+
+KOLON AÇIKLAMALARI:
+
+kategori:
+Admin tarafından oluşturulmuş ana kategori adı.
+
+alt_kategori:
+Varsa alt kategori adı.
+
+urun_adi:
+Ürünün görünen adı.
+Örnek: Steam Cüzdan Kodu 50 TL
+
+kisa_aciklama:
+Kart üzerinde görünen kısa açıklama.
+
+detayli_aciklama:
+Ürün detay sayfasında görünecek açıklama.
+
+fiyat:
+Satış fiyatı.
+Sadece sayı olmalı.
+
+eski_fiyat:
+İndirim gösterimi için eski fiyat.
+Boş bırakılabilir.
+
+stok_adedi:
+Ürünün stok miktarı.
+
+teslimat_tipi:
+Şu değerlerden biri olmalı:
+- otomatik_kod
+- manuel_teslimat
+- oyuncu_id_yukleme
+- satici_onayli_teslimat
+
+bolge:
+Şu değerlerden biri olmalı:
+- TR
+- Global
+- EU
+- NA
+- MENA
+
+urun_tipi:
+Şu değerlerden biri olmalı:
+- oyun_parasi
+- hediye_karti
+- dijital_lisans
+- oyun_item
+- dijital_hizmet
+
+otomatik_teslimat:
+Evet / Hayır
+
+kod_listesi:
+Otomatik teslimat ürünlerinde dijital kodlar buraya yazılabilir.
+Birden fazla kod varsa satır içinde virgül veya özel ayırıcı ile ayrılabilir.
+Manus uygun ve güvenli formatı belirlesin.
+
+satici_sku:
+Satıcının kendi stok kodu.
+Boş bırakılabilir.
+
+garanti_suresi:
+Örnek:
+- 0 gün
+- 1 gün
+- 7 gün
+- 30 gün
+
+iade_kosulu:
+Kısa iade açıklaması.
+
+durum:
+Şu değerlerden biri olmalı:
+- taslak
+- yayinda
+- incelemede
+
+YÜKLEME SINIRI:
+
+- Tek Excel dosyasında en fazla 500 ürün kabul edilsin.
+- 500’den fazla satır varsa sistem yüklemeyi durdursun.
+- Kullanıcıya şu uyarı gösterilsin:
+  “Tek seferde en fazla 500 ürün yükleyebilirsiniz. Lütfen dosyanızı bölerek tekrar yükleyin.”
+
+YÜKLEME AKIŞI:
+
+1. Kullanıcı panelden “Toplu Ürün Yükle” butonuna tıklar.
+2. Excel şablonunu indirir.
+3. Şablonu doldurur.
+4. Dosyayı sisteme yükler.
+5. Sistem dosyayı ön kontrol eder.
+6. Hatalı satırlar varsa tablo halinde gösterir.
+7. Hatalı satırlar düzeltilmeden kesin kayıt yapılmaz.
+8. Doğru satırlar önizleme ekranında gösterilir.
+9. Kullanıcı “Ürünleri Yükle” butonuna basar.
+10. Ürünler sisteme eklenir.
+
+ÖN KONTROL / VALIDASYON:
+
+Sistem şu kontrolleri yapmalı:
+
+- Zorunlu alanlar boş mu?
+- Fiyat sayı mı?
+- Stok sayı mı?
+- Kategori sistemde var mı?
+- Satıcı bu kategoriye ürün ekleyebilir mi?
+- Teslimat tipi geçerli mi?
+- Bölge geçerli mi?
+- Otomatik teslimat “Evet” ise kod listesi var mı?
+- Aynı SKU daha önce kullanılmış mı?
+- Yasaklı kelime var mı?
+- Ürün adı çok kısa mı?
+- Ürün açıklaması riskli kelime içeriyor mu?
+- Satır sayısı 500’den fazla mı?
+
+HATALI SATIR GÖSTERİMİ:
+
+Yükleme sonrası hata varsa şu şekilde göster:
+
+Tablo kolonları:
+- Satır no
+- Ürün adı
+- Hata alanı
+- Hata açıklaması
+- Önerilen düzeltme
+
+Örnek hata:
+Satır 12
+Ürün adı: Steam Kod
+Hata alanı: fiyat
+Hata açıklaması: Fiyat alanı sayı olmalıdır.
+Önerilen düzeltme: 49.99 gibi sayı girin.
+
+ADMIN PANELDE OLACAKLAR:
+
+Admin panel menüsüne şu alanları ekle:
+
+1. Kategori Yönetimi
+   - Yeni kategori ekle
+   - Kategori düzenle
+   - Kategori aktif/pasif yap
+   - Alt kategori ekle
+
+2. Ürün Yönetimi
+   - Tek ürün ekle
+   - Excel ile toplu ürün yükle
+   - Ürünleri incele
+   - Ürünleri yayına al
+   - Ürünleri pasife al
+   - Satıcıya ürün ata
+
+3. Toplu Yükleme Geçmişi
+   - Yükleyen kullanıcı
+   - Yüklenen dosya adı
+   - Başarılı ürün sayısı
+   - Hatalı satır sayısı
+   - Yükleme tarihi
+   - Durum
+
+SATICI PANELDE OLACAKLAR:
+
+Satıcı panel menüsüne şu alanları ekle:
+
+1. Ürünlerim
+   - Tek ürün ekle
+   - Ürün düzenle
+   - Ürünü pasife al
+
+2. Toplu Ürün Yükle
+   - Excel şablonu indir
+   - Excel dosyası yükle
+   - Önizleme yap
+   - Hataları göster
+   - Ürünleri mağazama ekle
+
+3. Yükleme Geçmişim
+   - Dosya adı
+   - Başarılı ürün sayısı
+   - Hatalı ürün sayısı
+   - Tarih
+   - Durum
+
+GÜVENLİK KURALLARI:
+
+- Satıcı sadece kendi mağazasına ürün ekleyebilmeli.
+- Satıcı başka mağaza ID’si gönderse bile backend bunu kabul etmemeli.
+- Admin haricinde hiç kimse kategori oluşturamamalı.
+- Excel dosyası sadece .xlsx formatında kabul edilmeli.
+- Maksimum dosya boyutu belirlenmeli.
+- Zararlı dosya yüklemeye karşı MIME/type kontrolü yapılmalı.
+- Ürün açıklamalarında yasaklı kelime filtresi çalışmalı.
+- Riskli ürünler otomatik “incelemede” durumuna alınmalı.
+
+UI TASARIMI:
+
+Tasarım mevcut site tasarımına uygun olsun.
+Default tema açık tema olacak.
+Koyu tema ThemeToggle ile çalışacak.
+
+Kullanılacak görseller:
+- /assets/all/panel-ikonlari/
+- /assets/all/urun-tipi-gorselleri/
+- /assets/all/odeme-cuzdan-guven/
+- /assets/all/bos-durum-gorselleri/
+- /assets/all/urun-karti-rozetleri/
+
+Görseller küçük ve kontrollü kullanılmalı.
+Devasa görsel basılmamalı.
+
+BEKLENEN SONUÇ:
+
+Admin:
+- Kategori oluşturabilir.
+- Ürün oluşturabilir.
+- Excel ile en fazla 500 ürün yükleyebilir.
+- Ürünleri satıcılara atayabilir.
+- Hatalı satırları görebilir.
+
+Satıcı:
+- Kendi mağazasına ürün ekleyebilir.
+- Excel ile en fazla 500 ürün yükleyebilir.
+- Kategori oluşturamaz.
+- Başka mağazaya ürün ekleyemez.
+- Hatalı satırları görüp düzeltebilir.
+
+Bu özellik frontend demo olarak çalışmalı.
+Backend entegrasyonu ileride yapılacaksa kod yapısı buna uygun hazırlanmalı.
