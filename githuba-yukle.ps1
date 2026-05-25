@@ -1,47 +1,23 @@
-﻿$ErrorActionPreference = "Continue"
-$PSNativeCommandUseErrorActionPreference = $false
-
-# BENIM PC'DEKI PROJE KONUMUM
-$ProjectPath = "C:\Users\salih\Desktop\replit2\dijital-pazaryeri-kodlanmis-faz1"
-
-# GITHUB REPO
+﻿$ProjectPath = "C:\Users\salih\Desktop\replit2\dijital-pazaryeri-kodlanmis-faz1"
 $RepoUrl = "https://github.com/salihchelebi/dijital.git"
+$BranchName = "chatgptr.com"
 
-Set-Location $ProjectPath
+cd $ProjectPath
 
-Write-Host "Proje konumu: $ProjectPath"
-Write-Host "Yuklenecek repo: $RepoUrl"
+Write-Host "PROJE KLASORU: $ProjectPath"
+Write-Host "GITHUB REPO: $RepoUrl"
 
-# Uzun dosya yolu hatasini cozer
-git config --global core.longpaths true
-git config --global core.autocrlf false
-git config --global user.name "salihchelebi"
-git config --global user.email "salihchelebi@gmail.com"
+cmd /c "git config --global core.longpaths true"
+cmd /c "git config --global core.autocrlf false"
+cmd /c "git config --global user.name salihchelebi"
+cmd /c "git config --global user.email salihchelebi@gmail.com"
 
-# Repo baslat
-if (!(Test-Path ".git")) {
-  git init
-} else {
-  git init
-}
+cmd /c "git init"
+cmd /c "git checkout -B $BranchName"
 
-# Remote temiz kur
-git remote remove origin 2>$null
-git remote add origin $RepoUrl
+cmd /c "git remote remove origin"
+cmd /c "git remote add origin $RepoUrl"
 
-# GitHub default branch'i bul, bulamazsa chatgptr.com kullan
-$DefaultBranch = git ls-remote --symref origin HEAD 2>$null | Select-String "refs/heads/"
-if ($DefaultBranch) {
-  $BranchName = ($DefaultBranch -replace ".*refs/heads/", "" -replace "\s+HEAD.*", "").Trim()
-} else {
-  $BranchName = "chatgptr.com"
-}
-
-Write-Host "Kullanilan branch: $BranchName"
-
-git checkout -B $BranchName
-
-# Gereksiz agir/tehlikeli seyleri ignore et
 @"
 node_modules/
 .env
@@ -54,42 +30,13 @@ node_modules/
 Thumbs.db
 "@ | Set-Content ".gitignore" -Encoding UTF8
 
-# Uzun dosya yolu destegiyle ekle
-git -c core.longpaths=true add -A
+cmd /c "git -c core.longpaths=true add -A"
 
-if ($LASTEXITCODE -ne 0) {
-  Write-Host "git add hata verdi. Tekrar uzun path modu ile deneniyor..."
-  git config core.longpaths true
-  git -c core.longpaths=true add --renormalize .
-  git -c core.longpaths=true add -A
-}
+cmd /c "git status --short"
 
-if ($LASTEXITCODE -ne 0) {
-  Write-Host "Hala uzun dosya adi hatasi var. Windows uzun yol ayari aciliyor..."
-  New-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem" -Name "LongPathsEnabled" -Value 1 -PropertyType DWORD -Force 2>$null
-  git -c core.longpaths=true add -A
-}
+cmd /c "git commit -m ""Dijital pazaryeri dosyalari yuklendi"""
 
-if ($LASTEXITCODE -ne 0) {
-  Write-Host "git add yine basarisiz. En uzun dosyalari listele:"
-  Get-ChildItem -Recurse -File | Sort-Object { $_.FullName.Length } -Descending | Select-Object -First 20 FullName
-  exit 1
-}
+cmd /c "git -c core.longpaths=true push -u origin $BranchName"
 
-git status --short
-
-git commit -m "Dijital pazaryeri dosyalari yuklendi"
-
-if ($LASTEXITCODE -ne 0) {
-  Write-Host "Commit yok veya zaten commitlenmis olabilir, push deneniyor..."
-}
-
-git -c core.longpaths=true push -u origin HEAD
-
-if ($LASTEXITCODE -ne 0) {
-  Write-Host "Normal push olmadi, mevcut branch adi ile deneniyor..."
-  git -c core.longpaths=true push -u origin $BranchName
-}
-
-Write-Host "BITTI: Dosyalar GitHub'a yuklenmis olmali."
-Write-Host "Repo: https://github.com/salihchelebi/dijital"
+Write-Host "BITTI. GitHub repo kontrol et:"
+Write-Host "https://github.com/salihchelebi/dijital/tree/$BranchName"
